@@ -12,12 +12,15 @@ API_HASH = os.environ["API_HASH"]
 STRING_SESSION_2 = os.environ["STRING_SESSION_2"]
 TARGET_USER = os.environ.get("TARGET_USER", "@Raj_212")
 
-client = TelegramClient(StringSession(STRING_SESSION_2), API_ID, API_HASH)
-call_py = PyTgCalls(client)
+client = None
+call_py = None
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    global client, call_py
+    client = TelegramClient(StringSession(STRING_SESSION_2), API_ID, API_HASH)
+    call_py = PyTgCalls(client)
     await client.start()
     await call_py.start()
     print(f"Caller ready! Target: {TARGET_USER}")
