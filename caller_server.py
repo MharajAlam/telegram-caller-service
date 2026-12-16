@@ -31,7 +31,7 @@ app = FastAPI(lifespan=lifespan)
 @app.api_route("/call", methods=["GET", "POST"])
 async def make_call(text: str = Query(default="New trade signal")):
     audio_path = "/tmp/alert.mp3"
-    tts = gTTS(text=f"{text}. {text}", lang="en")
+    tts = gTTS(text=". ".join([text] * 6), lang="en")
     tts.save(audio_path)
 
     try:
