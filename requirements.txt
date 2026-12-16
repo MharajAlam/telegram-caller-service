@@ -1,5 +1,4 @@
 telethon
 py-tgcalls
 gTTS
-fastapi
-uvicorn
+aiohttp
